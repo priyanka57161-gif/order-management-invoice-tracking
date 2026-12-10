@@ -56,3 +56,5 @@ Academic / Self-Learning Project
 To understand and demonstrate order processing, purchase order tracking, invoice verification, goods receipt management, and logistics tracking using Python and SQL.
 
 ## Application Screenshot
+
+![Order Management System](screenshot.png)
