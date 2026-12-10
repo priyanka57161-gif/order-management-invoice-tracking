@@ -1,5 +1,7 @@
 import sqlite3
 
+from customer_management import add_customer, view_customers
+
 from order_management import (
     add_order, view_orders, update_order_status
 )
@@ -17,8 +19,7 @@ from goods_receipt import (
 )
 
 from purchase_order_management import (
-    add_purchase_order,
-    view_purchase_orders,
+    add_purchase_order, view_purchase_orders,
     update_purchase_order
 )
 
@@ -51,110 +52,77 @@ def initialize_database():
     )
     """)
 
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS invoices (
-        invoice_id INTEGER PRIMARY KEY,
-        order_id INTEGER,
-        invoice_amount REAL,
-        payment_status TEXT
-    )
-    """)
-
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS purchase_orders (
-        po_id INTEGER PRIMARY KEY,
-        order_id INTEGER,
-        po_date TEXT,
-        po_status TEXT
-    )
-    """)
-
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS logistics (
-        logistics_id INTEGER PRIMARY KEY,
-        order_id INTEGER,
-        transport_mode TEXT,
-        freight_cost REAL,
-        delivery_status TEXT
-    )
-    """)
-
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS goods_receipts (
-        receipt_id INTEGER PRIMARY KEY,
-        order_id INTEGER,
-        received_date TEXT,
-        received_quantity INTEGER
-    )
-    """)
-
     conn.commit()
     conn.close()
 
 
 def main():
-
     initialize_database()
 
     while True:
-
         print("\n===== ORDER MANAGEMENT SYSTEM =====")
-        print("1. Add Customer Order")
-        print("2. View Orders")
-        print("3. Update Order Status")
-        print("4. Add Purchase Order")
-        print("5. View Purchase Orders")
-        print("6. Update Purchase Order")
-        print("7. Add Invoice")
-        print("8. View Invoices")
-        print("9. Verify Invoice")
-        print("10. Add Logistics Details")
-        print("11. View Logistics")
-        print("12. Update Delivery Status")
-        print("13. Add Goods Receipt")
-        print("14. View Goods Receipts")
-        print("15. Order Report")
-        print("16. Invoice Report")
-        print("17. Invoice Discrepancy Report")
-        print("18. Exit")
+        print("1. Add Customer")
+        print("2. View Customers")
+        print("3. Add Customer Order")
+        print("4. View Orders")
+        print("5. Update Order Status")
+        print("6. Add Purchase Order")
+        print("7. View Purchase Orders")
+        print("8. Update Purchase Order")
+        print("9. Add Invoice")
+        print("10. View Invoices")
+        print("11. Verify Invoice")
+        print("12. Add Logistics Details")
+        print("13. View Logistics")
+        print("14. Update Delivery Status")
+        print("15. Add Goods Receipt")
+        print("16. View Goods Receipts")
+        print("17. Order Report")
+        print("18. Invoice Report")
+        print("19. Invoice Discrepancy Report")
+        print("20. Exit")
 
         choice = input("Enter your choice: ")
 
         if choice == "1":
-            add_order()
+            add_customer()
         elif choice == "2":
-            view_orders()
+            view_customers()
         elif choice == "3":
-            update_order_status()
+            add_order()
         elif choice == "4":
-            add_purchase_order()
+            view_orders()
         elif choice == "5":
-            view_purchase_orders()
+            update_order_status()
         elif choice == "6":
-            update_purchase_order()
+            add_purchase_order()
         elif choice == "7":
-            add_invoice()
+            view_purchase_orders()
         elif choice == "8":
-            view_invoices()
+            update_purchase_order()
         elif choice == "9":
-            verify_invoice()
+            add_invoice()
         elif choice == "10":
-            add_logistics()
+            view_invoices()
         elif choice == "11":
-            view_logistics()
+            verify_invoice()
         elif choice == "12":
-            update_delivery_status()
+            add_logistics()
         elif choice == "13":
-            add_goods_receipt()
+            view_logistics()
         elif choice == "14":
-            view_goods_receipts()
+            update_delivery_status()
         elif choice == "15":
-            order_report()
+            add_goods_receipt()
         elif choice == "16":
-            invoice_report()
+            view_goods_receipts()
         elif choice == "17":
-            invoice_discrepancy_report()
+            order_report()
         elif choice == "18":
+            invoice_report()
+        elif choice == "19":
+            invoice_discrepancy_report()
+        elif choice == "20":
             print("Thank you for using Order Management System!")
             break
         else:
