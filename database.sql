@@ -1,53 +1,43 @@
-
-CREATE DATABASE order_management;
-
-USE order_management;
-
-CREATE TABLE customers (
-    customer_id INT PRIMARY KEY,
-    customer_name VARCHAR(100),
-    email VARCHAR(100),
-    city VARCHAR(50)
+CREATE TABLE IF NOT EXISTS customers (
+    customer_id INTEGER PRIMARY KEY,
+    customer_name TEXT,
+    email TEXT,
+    city TEXT
 );
 
-CREATE TABLE orders (
-    order_id INT PRIMARY KEY,
-    customer_id INT,
-    order_date DATE,
-    order_status VARCHAR(30),
-    total_amount DECIMAL(10,2),
-    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+CREATE TABLE IF NOT EXISTS orders (
+    order_id INTEGER PRIMARY KEY,
+    customer_id INTEGER,
+    order_date TEXT,
+    order_status TEXT,
+    total_amount REAL
 );
 
-CREATE TABLE purchase_orders (
-    po_id INT PRIMARY KEY,
-    order_id INT,
-    po_date DATE,
-    po_status VARCHAR(30),
-    FOREIGN KEY (order_id) REFERENCES orders(order_id)
+CREATE TABLE IF NOT EXISTS purchase_orders (
+    po_id INTEGER PRIMARY KEY,
+    order_id INTEGER,
+    po_date TEXT,
+    po_status TEXT
 );
 
-CREATE TABLE invoices (
-    invoice_id INT PRIMARY KEY,
-    order_id INT,
-    invoice_amount DECIMAL(10,2),
-    payment_status VARCHAR(30),
-    FOREIGN KEY (order_id) REFERENCES orders(order_id)
+CREATE TABLE IF NOT EXISTS invoices (
+    invoice_id INTEGER PRIMARY KEY,
+    order_id INTEGER,
+    invoice_amount REAL,
+    payment_status TEXT
 );
 
-CREATE TABLE goods_receipts (
-    receipt_id INT PRIMARY KEY,
-    order_id INT,
-    received_date DATE,
-    received_quantity INT,
-    FOREIGN KEY (order_id) REFERENCES orders(order_id)
+CREATE TABLE IF NOT EXISTS goods_receipts (
+    receipt_id INTEGER PRIMARY KEY,
+    order_id INTEGER,
+    received_date TEXT,
+    received_quantity INTEGER
 );
 
-CREATE TABLE logistics (
-    logistics_id INT PRIMARY KEY,
-    order_id INT,
-    transport_mode VARCHAR(50),
-    freight_cost DECIMAL(10,2),
-    delivery_status VARCHAR(30),
-    FOREIGN KEY (order_id) REFERENCES orders(order_id)
+CREATE TABLE IF NOT EXISTS logistics (
+    logistics_id INTEGER PRIMARY KEY,
+    order_id INTEGER,
+    transport_mode TEXT,
+    freight_cost REAL,
+    delivery_status TEXT
 );
